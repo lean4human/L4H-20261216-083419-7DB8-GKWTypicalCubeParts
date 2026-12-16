@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-083419-7DB8-GKWTypicalCubeParts",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "state": "preparing",
+      "target_digest": "5c3daa4e7bbdb0a678133495a7f677a62827b11b23b3bcc479d6546bb8027081",
+      "source": {
+        "revision": "0f07cea261dd4205ab84fc0650267bd6a145cc1c",
+        "path": "README.md",
+        "sha256": "920f97c7bfbdcc263e7587858b01b2a13680b0ae57f52583fe4016736bd20d9c",
+        "authors": [
+          "Manting Guo",
+          "Peiru Kuang",
+          "Yan Wang"
+        ],
+        "locator": "p. 4, Theorem 1.4",
+        "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition."
+      },
+      "reading": {
+        "en": {
+          "statement": "For a uniform partition with allowed dimensions $\\{1,2\\}$, $\\{0,1,2\\}$ or all dimensions, divide the numbers of squares, edges, singletons and vertices in parts of dimension at least three by $n$. The resulting vector converges in probability to $(\\alpha,p,0,0)$.",
+          "title": "Typical composition of binary cube partitions",
+          "value": "This identifies the typical mix of dimensions."
+        },
+        "zh": {
+          "statement": "分别在允许维数为 $\\{1,2\\}$、$\\{0,1,2\\}$ 或任意维数的划分中均匀抽取。将正方形数、边数、单点数、至少三维部件所含顶点数分别除以 $n$，所得向量依概率收敛到 $(\\alpha,p,0,0)$。",
+          "title": "二元立方体划分的典型组成",
+          "value": "该结论刻画各维数的典型占比。"
+        }
+      }
+    }
+  }
 }
