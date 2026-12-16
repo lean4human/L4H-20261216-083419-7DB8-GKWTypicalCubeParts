@@ -1,0 +1,77 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Theorem 1.4 . Let P_{d} be chosen uniformly at random from any one of \\mathcal{P}_{\\{1,2\\}}(d) , \\mathcal{P}_{\\{0,1,2\\}}(d) , and \\mathcal{P}(d) . Let S_{d} , E_{d} , U_{d} , and W_{d} denote the number of square parts, the number of edge parts, the number of singleton vertices, and the number of vertices in parts of dimension at least three in P_{d} , respectively. Then S_{d}/n\\to\\alpha , E_{d}/n\\to p , U_{d}/n\\to 0 , and W_{d}/n\\to 0 in probability as d\\to\\infty .",
+      "id": "subcube-3",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ D : Set ℕ, D = {1,2} ∨ D = {0,1,2} ∨ D = Set.univ →\n    ∀ ε : ℝ, 0 < ε → Tendsto (fun d : ℕ =>\n      gkwProb (d := d) (q := 2) D fun P =>\n        |(gkwCount P 2 : ℝ)/gkwN d - gkwAlpha| < ε ∧\n        |(gkwCount P 1 : ℝ)/gkwN d - gkwP| < ε ∧\n        (gkwCount P 0 : ℝ)/gkwN d < ε ∧\n        (gkwCovered P (Set.Ici 3) : ℝ)/gkwN d < ε) atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-0f07cea261dd4205ab84fc0650267bd6a145cc1c",
+  "reading": {
+    "en": {
+      "contribution": "Typical composition of binary cube partitions.",
+      "credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+      "motivation": "This identifies the typical mix of dimensions.",
+      "statement": "For a uniform partition with allowed dimensions $\\{1,2\\}$, $\\{0,1,2\\}$ or all dimensions, divide the numbers of squares, edges, singletons and vertices in parts of dimension at least three by $n$. The resulting vector converges in probability to $(\\alpha,p,0,0)$.",
+      "title": "Typical composition of binary cube partitions"
+    },
+    "zh": {
+      "contribution": "二元立方体划分的典型组成。",
+      "credit": "Guo、Kuang 和 Wang 在原文中给出了证明。",
+      "motivation": "该结论刻画各维数的典型占比。",
+      "statement": "分别在允许维数为 $\\{1,2\\}$、$\\{0,1,2\\}$ 或任意维数的划分中均匀抽取。将正方形数、边数、单点数、至少三维部件所含顶点数分别除以 $n$，所得向量依概率收敛到 $(\\alpha,p,0,0)$。",
+      "title": "二元立方体划分的典型组成"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-083419-7DB8-GKWTypicalCubeParts",
+  "review_scope": {
+    "boundary_cases": "Singletons and larger parts vanish identically for the edge and square family.",
+    "correspondence": {
+      "conclusion": "For a uniform partition with allowed dimensions $\\{1,2\\}$, $\\{0,1,2\\}$ or all dimensions, divide the numbers of squares, edges, singletons and vertices in parts of dimension at least three by $n$. The resulting vector converges in probability to $(\\alpha,p,0,0)$.",
+      "correspondence": "The event requires all four coordinates to be within a common tolerance, equivalent to joint convergence in probability.",
+      "definitions": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions. $p=\\sqrt3-1$, $\\alpha=(1-p)/2$, $\\gamma=-\\log p-\\alpha$, $a=n(\\log d-1+\\gamma)$.",
+      "hypotheses": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions. $p=\\sqrt3-1$, $\\alpha=(1-p)/2$, $\\gamma=-\\log p-\\alpha$, $a=n(\\log d-1+\\gamma)$.",
+      "reviewer": "site-review-665EFwGuQ5a4NYNRsr5WPO4FM-b8dmNC6LB3ztfarmA",
+      "scope": "p. 4, Theorem 1.4",
+      "source_statement": "Theorem 1.4 . Let P_{d} be chosen uniformly at random from any one of \\mathcal{P}_{\\{1,2\\}}(d) , \\mathcal{P}_{\\{0,1,2\\}}(d) , and \\mathcal{P}(d) . Let S_{d} , E_{d} , U_{d} , and W_{d} denote the number of square parts, the number of edge parts, the number of singleton vertices, and the number of vertices in parts of dimension at least three in P_{d} , respectively. Then S_{d}/n\\to\\alpha , E_{d}/n\\to p , U_{d}/n\\to 0 , and W_{d}/n\\to 0 in probability as d\\to\\infty ."
+    },
+    "dependencies": "Mathlib, finite sets and real arithmetic. All paper-specific definitions appear above the target.",
+    "domains": "A subcube of the binary cube fixes some coordinates. Its dimension counts the free coordinates. Put $n=2^{d-1}$. Write $f_D(d)$ for the number of partitions with dimensions in $D$, a single index for one allowed dimension and no index for unrestricted dimensions. $p=\\sqrt3-1$, $\\alpha=(1-p)/2$, $\\gamma=-\\log p-\\alpha$, $a=n(\\log d-1+\\gamma)$.",
+    "nonvacuity": "A fixed direction gives an edge partition in all three families.",
+    "preparer": "site-publication-0f07cea261dd4205ab84fc0650267bd6a145cc1c",
+    "reviewer": "site-review-665EFwGuQ5a4NYNRsr5WPO4FM-b8dmNC6LB3ztfarmA",
+    "source_sha256": "920f97c7bfbdcc263e7587858b01b2a13680b0ae57f52583fe4016736bd20d9c",
+    "target_digest": "5c3daa4e7bbdb0a678133495a7f677a62827b11b23b3bcc479d6546bb8027081"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Manting Guo",
+      "Peiru Kuang",
+      "Yan Wang"
+    ],
+    "locator": "p. 4, Theorem 1.4",
+    "path": "README.md",
+    "prior_credit": "Guo, Kuang and Wang give the proof in the cited edition.",
+    "revision": "0f07cea261dd4205ab84fc0650267bd6a145cc1c",
+    "sha256": "920f97c7bfbdcc263e7587858b01b2a13680b0ae57f52583fe4016736bd20d9c"
+  },
+  "source_digest": "920f97c7bfbdcc263e7587858b01b2a13680b0ae57f52583fe4016736bd20d9c",
+  "sources": {
+    "README.md": {
+      "sha256": "920f97c7bfbdcc263e7587858b01b2a13680b0ae57f52583fe4016736bd20d9c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Filter Topology\nopen scoped Classical\n\nabbrev GKWPoint (q d : ℕ) := Fin d → Fin q\n\ndef gkwCube {q d : ℕ} (B : Set (GKWPoint q d)) (r : ℕ) : Prop :=\n  ∃ (S : Finset (Fin d)) (a : GKWPoint q d),\n    S.card = r ∧ B = {x | ∀ i, i ∉ S → x i = a i}\n\ndef gkwPartitions (q d : ℕ) (D : Set ℕ) (A : Set (GKWPoint q d)) :=\n  {P : Set (Set (GKWPoint q d)) |\n    (∀ B ∈ P, ∃ r ∈ D, gkwCube B r) ∧\n    P.Pairwise Disjoint ∧ ⋃₀ P = A}\n\nnoncomputable def gkwF (q d : ℕ) (D : Set ℕ) : ℝ :=\n  (gkwPartitions q d D Set.univ).ncard\n\nnoncomputable def gkwN (d : ℕ) : ℝ := (2 : ℝ)^(d-1)\nnoncomputable def gkwP : ℝ := Real.sqrt 3 - 1\nnoncomputable def gkwAlpha : ℝ := (1 - gkwP) / 2\nnoncomputable def gkwGamma : ℝ := -Real.log gkwP - gkwAlpha\nnoncomputable def gkwCount {q d : ℕ} (P : Set (Set (GKWPoint q d))) (r : ℕ) :=\n  {B ∈ P | gkwCube B r}.ncard\n\nnoncomputable def gkwCovered {q d : ℕ} (P : Set (Set (GKWPoint q d))) (I : Set ℕ) :=\n  {v | ∃ B ∈ P, v ∈ B ∧ ∃ r ∈ I, gkwCube B r}.ncard\n\nnoncomputable def gkwProb {q d : ℕ} (D : Set ℕ)\n    (E : Set (Set (GKWPoint q d)) → Prop) : ℝ :=\n  ({P ∈ gkwPartitions q d D Set.univ | E P}.ncard : ℝ) / gkwF q d D\n\ndef gkwSide {d : ℕ} (v : GKWPoint 2 d) : ℕ :=\n  (∑ i, (v i).val) % 2\n\ndef gkwBalanced {d : ℕ} (A : Set (GKWPoint 2 d)) (b : ℕ) : Prop :=\n  ∀ j : ℕ, j < 2 → {v ∈ A | gkwSide v = j}.ncard = b\n\nnoncomputable def gkwPsi (q x : ℝ) : ℝ :=\n  Real.log (1 + q/2)/2 - x - (1-2*x)/2 * Real.log (1-2*x) - x * Real.log q\n\ndef wishpool_target_prop : Prop :=\n  ∀ D : Set ℕ, D = {1,2} ∨ D = {0,1,2} ∨ D = Set.univ →\n    ∀ ε : ℝ, 0 < ε → Tendsto (fun d : ℕ =>\n      gkwProb (d := d) (q := 2) D fun P =>\n        |(gkwCount P 2 : ℝ)/gkwN d - gkwAlpha| < ε ∧\n        |(gkwCount P 1 : ℝ)/gkwN d - gkwP| < ε ∧\n        (gkwCount P 0 : ℝ)/gkwN d < ε ∧\n        (gkwCovered P (Set.Ici 3) : ℝ)/gkwN d < ε) atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "5c3daa4e7bbdb0a678133495a7f677a62827b11b23b3bcc479d6546bb8027081"
+  },
+  "target_id": "proposition"
+}

@@ -1,0 +1,25 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The count of singletons is zero in the first model.",
+      "clause": "subcube-3",
+      "conclusion": "The four quantities are close to the limits with high probability.",
+      "definitions": "The probability is a quotient of two finite counts.",
+      "dependencies": "Uses limits along the natural numbers and finite counts.",
+      "hypotheses": "The three allowed sets of dimensions are those of the theorem.",
+      "nonvacuity": "Each model contains the partitions into parallel edges.",
+      "quantifiers": "All three models and every positive tolerance are covered.",
+      "scope_and_credit": "The credit to Guo, Kuang and Wang matches the edition.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "108559b4f85081ed06e7c1254261a338022fe3a52a1443ac469fbe27a4c0974c",
+  "repository": "lean4human/L4H-20261216-083419-7DB8-GKWTypicalCubeParts",
+  "reviewer_operation": "site-review-665EFwGuQ5a4NYNRsr5WPO4FM-b8dmNC6LB3ztfarmA",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The theorem treats three uniform models and four normalized counts. The target asks for each of the three sets of allowed dimensions that the probability of all four deviations being below a given tolerance tends to one. This is convergence in probability of the four quantities to the printed limits.",
+  "source_digest": "920f97c7bfbdcc263e7587858b01b2a13680b0ae57f52583fe4016736bd20d9c",
+  "target_id": "proposition"
+}
